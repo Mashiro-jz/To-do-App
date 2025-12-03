@@ -5,3 +5,6 @@
 # System
 .DS_Store
 /out/
+
+# Created by App
+tasks.json

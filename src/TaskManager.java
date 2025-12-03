@@ -25,7 +25,10 @@ public class TaskManager {
 
     public TaskManager(String fileName) throws IOException {
         Path path = Path.of(fileName);
-        Files.createFile(path);
+
+        if(!Files.exists(path))
+            Files.createFile(path);
+
         try (Reader reader = Files.newBufferedReader(path)) {
 
             List<Task> loaded = GSON.fromJson(reader, TASK_LIST_TYPE);
@@ -73,6 +76,6 @@ public class TaskManager {
     }
 
     public boolean exists(String title) {
-        return tasksList.stream().noneMatch(task -> task.getTitle().equals(title));
+        return tasksList.stream().anyMatch(task -> task.getTitle().equals(title));
     }
 }

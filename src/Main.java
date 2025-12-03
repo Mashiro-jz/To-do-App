@@ -31,51 +31,72 @@ void main() throws IOException {
         }
 
 }
-private static void addTask(TaskManager taskManager, Scanner scanner){
+private static void addTask(TaskManager taskManager, Scanner scanner) {
         System.out.println("Enter the task title:");
         String title = scanner.nextLine();
+
+        // Sprawdź czy zadanie już istnieje
+        if (taskManager.exists(title)) {
+                System.out.println("Task with this title already exists!");
+                return;
+        }
 
         System.out.println("Enter the task description:");
         String desc = scanner.nextLine();
 
         System.out.println("Enter the task due date: (year-month-day)");
-        String dueDate = scanner.nextLine();
+        String dueDateStr = scanner.nextLine();
+
+        LocalDate dueDate = null;
+        try {
+                dueDate = LocalDate.parse(dueDateStr);
+        } catch (Exception e) {
+                System.out.println("Invalid date format. Use YYYY-MM-DD");
+                return;
+        }
 
         System.out.println("Enter the task priority: (LOW-MEDIUM-HIGH)");
-        String priority = scanner.nextLine().toUpperCase();
-        Priority p = Priority.valueOf(priority);
-        Task task = new Task(title, desc, dueDate, p);
+        String priorityStr = scanner.nextLine().toUpperCase();
 
+        Priority priority;
+        try {
+                priority = Priority.valueOf(priorityStr);
+        } catch (IllegalArgumentException e) {
+                System.out.println("Invalid priority. Use LOW, MEDIUM or HIGH.");
+                return;
+        }
+
+        Task task = new Task(title, desc, dueDate, priority);
         taskManager.addTask(task);
         System.out.println("Task added successfully!");
 }
 
-private static void showTasks(TaskManager taskManager){
-        taskManager.showTasks();
-}
-
-private static void markAsDone(TaskManager taskManager, Scanner scanner){
+private static void markAsDone(TaskManager taskManager, Scanner scanner) {
         System.out.println("Enter the task title:");
         String title = scanner.nextLine();
 
-        if(taskManager.exists(title))
+        if (!taskManager.exists(title)) {
                 System.out.println("Task not found.");
-        else{
+        } else {
                 taskManager.toggleCompleted(title);
                 System.out.println("Task status has been changed");
         }
 }
 
-private static void removeTask(TaskManager taskManager, Scanner scanner){
+private static void removeTask(TaskManager taskManager, Scanner scanner) {
         System.out.println("Enter the task title:");
         String title = scanner.nextLine();
 
-        if(taskManager.exists(title))
+        if (!taskManager.exists(title)) {
                 System.out.println("Task not found.");
-        else{
+        } else {
                 taskManager.removeTask(title);
                 System.out.println("Task has been deleted");
         }
+}
+
+private static void showTasks(TaskManager taskManager){
+        taskManager.showTasks();
 }
 
 private static boolean exit(TaskManager taskManager, String fileName) {

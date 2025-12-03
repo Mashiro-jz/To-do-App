@@ -26,7 +26,7 @@ public class Task {
                 priority);
     }
 
-    // — zwykłe gettery/settery (używane poza bindingiem)
+    // Getters && Setters
     public String getTitle() { return title.get(); }
     public void setTitle(String value) { title.set(value); }
 
@@ -42,7 +42,7 @@ public class Task {
     public Priority getPriority() { return priority.get(); }
     public void setPriority(Priority p) { priority.set(p); }
 
-    // — property accessors (do bindingu w UI)
+    // property accessors (do bindingu w UI)
     public StringProperty titleProperty() { return title; }
     public StringProperty descriptionProperty() { return description; }
     public ObjectProperty<LocalDate> dueDateProperty() { return dueDate; }
