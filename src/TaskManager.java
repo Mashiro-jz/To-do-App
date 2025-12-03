@@ -45,16 +45,16 @@ public class TaskManager {
     }
 
     public void removeTask(String title){
-        tasksList.removeIf(task -> task.title.equals(title));
+        tasksList.removeIf(task -> task.getTitle().equals(title));
     }
 
     public void toggleCompleted(String title){
 
       tasksList
               .stream()
-              .filter(task -> task.title.equals(title))
+              .filter(task -> task.getTitle().equals(title))
               .findAny()
-              .ifPresent(task -> task.setCompleted(!task.completed));
+              .ifPresent(task -> task.setCompleted(!task.isCompleted()));
     }
 
     public void showTasks(){
@@ -73,6 +73,6 @@ public class TaskManager {
     }
 
     public boolean exists(String title) {
-        return tasksList.stream().noneMatch(task -> task.title.equals(title));
+        return tasksList.stream().noneMatch(task -> task.getTitle().equals(title));
     }
 }
