@@ -42,6 +42,9 @@ public class TaskManager {
         }
     }
 
+    public List<Task> getTasks() {
+        return tasksList;
+    }
 
     public void addTask(Task task){
         tasksList.add(task);

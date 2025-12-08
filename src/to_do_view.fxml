@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+
+    <!--  GŁÓWNY NAGŁÓWEK  -->
+    <top>
+        <HBox spacing="20" style="-fx-background-color: #2D3436; -fx-padding: 20;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" text="To-Do App" />
+        </HBox>
+    </top>
+
+    <!-- GŁÓWNA ZAWARTOŚĆ -->
+    <center>
+        <SplitPane dividerPositions="0.33">
+            <!-- LEWY PANEL – FORMULARZ DODAWANIA -->
+            <VBox spacing="16" style="-fx-padding: 25; -fx-background-color: #F5F6FA;">
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Dodaj zadanie" />
+
+                <Label text="Tytuł:" />
+                <TextField fx:id="title" promptText="Wprowadź tytuł zadania" />
+
+                <Label text="Opis:" />
+                <TextArea fx:id="description" prefRowCount="4" promptText="Opis zadania" style="-fx-focus-color: #0984E3;" />
+
+                <Label text="Termin:" />
+                <DatePicker fx:id="dueDate" />
+
+                <Label text="Priorytet:" />
+                <ComboBox fx:id="priority">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="LOW" />
+                            <String fx:value="MEDIUM" />
+                            <String fx:value="HIGH" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Button onAction="#addTask" style="-fx-background-color: #0984E3; -fx-text-fill: white; -fx-font-size: 15px; -fx-padding: 12; -fx-background-radius: 8;" text="Dodaj zadanie" />
+
+            </VBox>
+
+            <!-- PRAWY PANEL – LISTA ZADAŃ -->
+            <VBox style="-fx-padding: 25;">
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Lista Zadań" />
+
+                <ListView fx:id="taskList" prefHeight="437.0" prefWidth="550.0" style="-fx-background-color: white; -fx-padding: 10;" />
+
+                <HBox spacing="10" style="-fx-padding: 15 0 0 0;">
+                    <Button onAction="#removeTask" style="-fx-background-color: #D63031; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 8;" text="Usuń" />
+
+                    <Button onAction="#toggleCompleted" style="-fx-background-color: #00B894; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 8;" text="Zakończ / Odhacz" />
+
+                    <Button onAction="#showTasks" style="-fx-background-color: #6C5CE7; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 8;" text="Pokaż wszystkie" />
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>
